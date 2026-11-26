@@ -47,14 +47,48 @@ button{font:inherit;color:inherit} .wrap{width:min(100%,760px);margin:0 auto;pad
 @keyframes star-pop{from{transform:scale(.2) rotate(-22deg)}to{transform:scale(1) rotate(0)}}
 @media(max-width:420px){.landscape{border-radius:15px}.prompt{gap:7px;padding-left:0;padding-right:0}#promptBuddy{flex-basis:76px;width:76px}.listen{padding:10px 15px;font-size:19px}.reward-art{font-size:13px}.reward-art svg{width:92px;height:46px}}
 </style>
+<style id="mode-menu-style">
+[hidden]{display:none!important}
+.mast-tools{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.mode-toggle{min-height:40px;padding:7px 11px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:14px;font-weight:900;box-shadow:0 3px 0 var(--ink);cursor:pointer;touch-action:manipulation}
+.mode-menu{margin:20px 0 16px;padding:clamp(17px,4vw,26px);background:#fff;border:2px solid var(--ink);border-radius:27px;box-shadow:0 7px 0 #e9dcc8}
+.mode-intro{display:flex;align-items:center;gap:12px;margin:0 0 16px}.mode-sun{display:grid;place-items:center;flex:0 0 54px;height:54px;border:2px solid var(--ink);border-radius:18px;background:#fff1c8;font-size:31px;transform:rotate(-4deg)}
+.mode-intro h2{margin:0;font-size:clamp(23px,5vw,30px)}.mode-intro p{margin:4px 0 0;color:var(--muted);font-size:15px;font-weight:700}
+.mode-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mode-card{min-height:178px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px 12px;border:2px solid var(--ink);border-radius:21px;box-shadow:0 4px 0 var(--ink);cursor:pointer;touch-action:manipulation;transition:transform .12s,box-shadow .12s}
+.mode-card:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}.mode-card.bus-choice{background:#e4f6fb}.mode-card.write-choice{background:#fff2d5}
+.mode-icon{font-size:52px;line-height:1}.mode-name{font-size:22px;font-weight:1000}.mode-description{font-size:14px;line-height:1.45;color:#53656a;font-weight:700;text-align:center}.mode-action{margin-top:2px;font-size:15px;font-weight:900;color:#315c61}
+.difficulty-picker{margin:19px 0 0;padding:14px;border:2px dashed #c9b98f;border-radius:18px;background:#fffaf1}.difficulty-picker h3{margin:0 0 10px;text-align:center;font-size:17px}
+.difficulty-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.difficulty-button{min-height:58px;padding:7px 5px;border:2px solid #d9d0bd;border-radius:14px;background:#fff;font:inherit;font-size:14px;font-weight:900;cursor:pointer;touch-action:manipulation}.difficulty-button small{display:block;margin-top:2px;font-size:12px;color:var(--muted)}.difficulty-button[aria-pressed="true"]{border:3px solid var(--green);background:var(--mint);box-shadow:0 2px 0 #9dc8ac}
+.difficulty-hint{margin:9px 0 0;text-align:center;color:#53656a;font-size:13px;font-weight:700}.mode-note{margin:12px 0 0;text-align:center;color:#78858a;font-size:12px;font-weight:700}
+.choices[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:470px;margin-left:auto;margin-right:auto}.choices[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:520px){.mast-tools{gap:5px}.mode-toggle{min-height:36px;padding:6px 9px;font-size:13px}.round-pill{font-size:11px;padding:5px 8px}.mode-menu{margin:16px 0 13px;padding:17px 14px}.mode-options{grid-template-columns:1fr;gap:11px}.mode-card{min-height:128px;display:grid;grid-template-columns:64px 1fr;grid-template-rows:auto auto auto;justify-items:start;text-align:left;align-content:center;column-gap:9px;row-gap:2px;padding:11px 13px}.mode-icon{grid-column:1;grid-row:1/4;align-self:center;font-size:46px}.mode-name,.mode-description,.mode-action{grid-column:2}.mode-name{font-size:20px}.mode-description{text-align:left;font-size:13px}.mode-action{font-size:14px}.difficulty-picker{margin-top:15px;padding:11px}.difficulty-options{gap:6px}.difficulty-button{min-height:57px;font-size:13px}.difficulty-button small{font-size:11px}.choices[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <header class="mast">
-    <div class="brand"><div class="badge" aria-hidden="true">🚌</div><div><h1>小小巴士去公園</h1><p class="sub">聽一聽，認出中文字！</p></div></div>
-    <div class="round-pill" id="counter">第 1 站・共 6 站</div>
+    <div class="brand"><div class="badge" aria-hidden="true">🚌</div><div><h1>小小巴士去公園</h1><p class="sub">聽字、寫字，揀住玩！</p></div></div>
+    <div class="mast-tools"><button class="mode-toggle" id="modeMenuButton" type="button" hidden>🎮 揀玩法</button><div class="round-pill" id="counter" hidden>第 1 站・共 6 站</div></div>
   </header>
-  <section class="route-card" aria-label="巴士路線">
+  <section class="mode-menu" id="modeMenu" aria-labelledby="modeMenuTitle">
+    <div class="mode-intro"><span class="mode-sun" aria-hidden="true">🌞</span><div><h2 id="modeMenuTitle">今日想玩乜？</h2><p>揀一種玩法，想轉就按「揀玩法」。</p></div></div>
+    <div class="mode-options">
+      <button class="mode-card bus-choice" id="chooseBus" type="button"><span class="mode-icon" aria-hidden="true">🚌</span><span class="mode-name">聽字巴士</span><span class="mode-description">聽一聽，揀啱中文字<br>每次玩6題</span><span class="mode-action">出發！ ➜</span></button>
+      <button class="mode-card write-choice" id="chooseWrite" type="button"><span class="mode-icon" aria-hidden="true">✍️</span><span class="mode-name">寫字小站</span><span class="mode-description">直接開始寫字<br>接住已完成課堂</span><span class="mode-action">開始寫字 ➜</span></button>
+    </div>
+    <section class="difficulty-picker" aria-labelledby="difficultyTitle">
+      <h3 id="difficultyTitle">聽字巴士難度</h3>
+      <div class="difficulty-options" role="group" aria-label="聽字難度">
+        <button class="difficulty-button" data-difficulty="easy" type="button" aria-pressed="false">🌱 簡單<small>2選1</small></button>
+        <button class="difficulty-button" data-difficulty="normal" type="button" aria-pressed="false">🌼 普通<small>3選1</small></button>
+        <button class="difficulty-button" data-difficulty="challenge" type="button" aria-pressed="false">⭐ 挑戰<small>4選1</small></button>
+      </div>
+      <p class="difficulty-hint" id="difficultyHint" aria-live="polite">簡單：兩個字揀一個。</p>
+    </section>
+    <p class="mode-note">難度只影響聽字巴士；寫字小站會記住已完成的課。</p>
+  </section>
+  <section class="route-card" id="routeCard" aria-label="巴士路線" hidden>
     <p class="route-label" id="routeLabel">600個字站・每次隨機抽6站</p>
     <div class="landscape" role="img" aria-label="紅色雙層巴士載住小兔仔，穿過草地、樹木和花朵去公園">
       <svg id="journeyIllustration" viewBox="0 0 760 210" aria-hidden="true" focusable="false">
@@ -115,7 +149,7 @@ button{font:inherit;color:inherit} .wrap{width:min(100%,760px);margin:0 auto;pad
     </div>
     <div class="road"><div class="road-line"></div><span class="bus-marker" id="bus" aria-hidden="true">🚌</span><div class="stop current" data-stop="0">1</div><div class="stop" data-stop="1">2</div><div class="stop" data-stop="2">3</div><div class="stop" data-stop="3">4</div><div class="stop" data-stop="4">5</div><div class="stop" data-stop="5">6</div></div>
   </section>
-  <main class="game">
+  <main class="game" id="gameArea" hidden>
     <div id="playArea">
       <div class="game-head"><h2>聽清楚，揀一個字！</h2><div class="sound-status" id="voiceStatus">撳喇叭聽題目</div></div>
       <div class="prompt">
@@ -158,13 +192,13 @@ button{font:inherit;color:inherit} .wrap{width:min(100%,760px);margin:0 auto;pad
       <div class="write-sample"><div class="write-char" id="writeChar">一</div><div class="write-sound">粵拼：<strong id="writeSound">jat1</strong></div></div>
       <div class="writing-board" id="characterTarget" aria-label="中文字筆順練習"></div>
       <p class="write-feedback" id="writeFeedback" aria-live="polite">先睇筆順示範，再用手指寫。</p>
-      <div class="write-controls"><button class="write-btn secondary" id="showStroke" type="button">示範筆順</button><button class="write-btn primary" id="startQuiz" type="button">我來寫</button><button class="write-btn secondary" id="resetQuiz" type="button">再寫一次</button><button class="write-btn primary" id="nextWrite" type="button">下一個字 ➜</button><button class="write-btn secondary" id="exitWriting" type="button">返去巴士</button></div>
+      <div class="write-controls"><button class="write-btn secondary" id="showStroke" type="button">示範筆順</button><button class="write-btn primary" id="startQuiz" type="button">我來寫</button><button class="write-btn secondary" id="resetQuiz" type="button">再寫一次</button><button class="write-btn primary" id="nextWrite" type="button">下一個字 ➜</button><button class="write-btn secondary" id="exitWriting" type="button">返去選擇</button></div>
       <p class="write-note">寫錯唔緊要；按「示範筆順」再睇一次。唔識可以跳過。</p>
     </section>
     <section class="write-done" id="writeDone" aria-live="polite">
       <div class="finish-emoji">🎉✍️⭐</div><h2 id="writeDoneTitle">呢課完成！</h2><p id="writeDoneMessage">你寫得好好，叻叻！</p>
       <div class="write-list" id="writeList"></div>
-      <div class="finish-actions"><button class="write-btn primary" id="nextLesson" type="button">下一課 ➜</button><button class="write-btn secondary" id="repeatWriting" type="button">再寫呢一課</button><button class="write-btn secondary" id="backToGame" type="button">返去巴士</button></div>
+      <div class="finish-actions"><button class="write-btn primary" id="nextLesson" type="button">下一課 ➜</button><button class="write-btn secondary" id="repeatWriting" type="button">再寫呢一課</button><button class="write-btn secondary" id="backToGame" type="button">返去選擇</button></div>
     </section>
   </main>
   <p class="footer">廣東話小遊戲・慢慢聽，慢慢講 💛<small class="credits">字庫選字與筆畫數參考 <a href="https://api.taiwanmandarin.com/characters" target="_blank" rel="noopener">Taiwan Mandarin Character API</a>；粵拼讀音改編自 <a href="https://github.com/amadeusine/cc-canto-data" target="_blank" rel="noopener">CC-Canto</a>（詞條統計整理，<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>）；筆順工具及資料：<a href="https://github.com/chanind/hanzi-writer-data" target="_blank" rel="noopener">Hanzi Writer Data</a>（<a href="https://github.com/chanind/hanzi-writer-data/blob/master/ARPHICPL.TXT" target="_blank" rel="noopener">ARPHIC PUBLIC LICENSE</a>）。</small></p>
@@ -198,8 +232,19 @@ function speak(text){
  const u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=voice.lang;u.rate=.78;u.pitch=1.05;u.volume=1;
  window.speechSynthesis.speak(u);
 }
+const difficultyConfig={easy:{choices:2,label:'簡單'},normal:{choices:3,label:'普通'},challenge:{choices:4,label:'挑戰'}};
+const difficultyKey='hkBus600Difficulty';
+let difficulty=localStorage.getItem(difficultyKey)||'easy';
+if(!difficultyConfig[difficulty])difficulty='easy';
+function selectDifficulty(level){
+ if(!difficultyConfig[level])return;
+ difficulty=level;localStorage.setItem(difficultyKey,level);
+ document.querySelectorAll('.difficulty-button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.difficulty===level)));
+ const count=difficultyConfig[level].choices;
+ $('difficultyHint').textContent=difficultyConfig[level].label+'：'+count+'個字揀一個。';
+}
 function shuffledChoices(target){
- const others=randomSample(CHARACTER_BANK.filter(item=>item.char!==target.char),2);
+ const others=randomSample(CHARACTER_BANK.filter(item=>item.char!==target.char),difficultyConfig[difficulty].choices-1);
  return shuffleArray([target,...others]);
 }
 function render(){
@@ -212,7 +257,8 @@ function render(){
  document.querySelectorAll('.stop').forEach((s,i)=>{s.classList.toggle('current',i===index);s.classList.toggle('done',i<index)});
  const road=document.querySelector('.road');const stops=[...document.querySelectorAll('.stop')];const r=road.getBoundingClientRect(),first=stops[0].getBoundingClientRect(),last=stops[5].getBoundingClientRect();const x=first.left-r.left+(last.left-first.left)*(index/5)+first.width/2-2; $('bus').style.left=Math.max(0,x)+'px';
  $('choices').innerHTML='';
- shuffledChoices(target).forEach(option=>{
+ const options=shuffledChoices(target);$('choices').dataset.count=String(options.length);
+ options.forEach(option=>{
   const b=document.createElement('button');b.type='button';b.className='choice';b.dataset.char=option.char;b.setAttribute('aria-label','字 '+option.char);
   b.innerHTML='<span class="char-picture" aria-hidden="true">'+option.char+'</span>';
   b.addEventListener('click',()=>pick(option,b));$('choices').appendChild(b);
@@ -243,13 +289,33 @@ const TOTAL_LESSONS=Math.ceil(CHARACTER_BANK.length/LESSON_SIZE);
 function shuffleArray(values){const a=values.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function randomSample(pool,count){return shuffleArray(pool).slice(0,count);}
 let questionDeck=shuffleArray(CHARACTER_BANK);
-let deckIndex=0,tripStartIndex=0,tripQuestions=[];
+let deckIndex=0,tripStartIndex=0,tripQuestions=[],tripDifficulty=null;
+function positionBus(){
+ if($('routeCard').hidden||$('finish').classList.contains('show'))return;
+ const road=document.querySelector('.road'),stops=[...document.querySelectorAll('.stop')];
+ if(stops.length<6)return;
+ const r=road.getBoundingClientRect(),first=stops[0].getBoundingClientRect(),last=stops[5].getBoundingClientRect();
+ const x=first.left-r.left+(last.left-first.left)*(index/5)+first.width/2-2;$('bus').style.left=Math.max(0,x)+'px';
+}
 function startNewTrip(){
  if(deckIndex+6>CHARACTER_BANK.length){questionDeck=shuffleArray(CHARACTER_BANK);deckIndex=0;}
- tripStartIndex=deckIndex;
- tripQuestions=questionDeck.slice(deckIndex,deckIndex+6);
- deckIndex+=6;index=0;locked=false;
- $('finish').classList.remove('show');$('playArea').style.display='block';render();
+ tripStartIndex=deckIndex;tripQuestions=questionDeck.slice(deckIndex,deckIndex+6);deckIndex+=6;index=0;locked=false;tripDifficulty=difficulty;
+ $('finish').classList.remove('show');$('writing').classList.remove('show');$('writeDone').classList.remove('show');$('playArea').style.display='block';render();
+}
+function showModeMenu(){
+ if('speechSynthesis' in window)window.speechSynthesis.cancel();
+ $('modeMenu').hidden=false;$('routeCard').hidden=true;$('gameArea').hidden=true;$('modeMenuButton').hidden=true;$('counter').hidden=true;
+}
+function selectBusMode(){
+ $('modeMenu').hidden=true;$('routeCard').hidden=false;$('gameArea').hidden=false;$('modeMenuButton').hidden=false;$('counter').hidden=false;
+ $('writing').classList.remove('show');$('writeDone').classList.remove('show');
+ if(!tripQuestions.length||$('finish').classList.contains('show'))startNewTrip();
+ else if(tripDifficulty!==difficulty){tripDifficulty=difficulty;render();}
+ else{$('playArea').style.display='block';positionBus();}
+}
+function selectWritingMode(){
+ $('modeMenu').hidden=true;$('routeCard').hidden=true;$('gameArea').hidden=false;$('modeMenuButton').hidden=false;$('counter').hidden=false;
+ $('finish').classList.remove('show');$('playArea').style.display='none';startWriting();
 }
 
 const progressKey='hkBus600Lesson';
@@ -281,7 +347,7 @@ function renderWrite(){
  }catch(error){console.error(error);$('writeFeedback').textContent='筆順工具出咗少少問題，請重新整理網頁。';}
 }
 function startWriting(){
- $('finish').classList.remove('show');$('writeDone').classList.remove('show');$('writing').classList.add('show');$('counter').textContent='寫字小站・600字';
+ $('finish').classList.remove('show');$('writeDone').classList.remove('show');$('playArea').style.display='none';$('writing').classList.add('show');$('counter').textContent='寫字小站・600字';
  if(lessonIndex>=TOTAL_LESSONS){showAllDone();return;}
  writeIndex=0;renderWrite();
 }
@@ -301,16 +367,20 @@ function showAllDone(){
  $('writeList').innerHTML=CHARACTER_BANK.slice(-LESSON_SIZE).map(w=>'<div class="write-chip">'+w.char+'<small>'+w.jyut+'</small></div>').join('');
  $('nextLesson').textContent='由第一課再玩';
 }
-$('writeStartBtn').addEventListener('click',startWriting);
+$('writeStartBtn').addEventListener('click',selectWritingMode);
 $('showStroke').addEventListener('click',()=>{if(!writer||!dataReady)return;updateWriterStatus('睇住紅色筆畫，跟住筆順行一次。');writer.animateCharacter({onComplete:()=>{if(writer&&!quizComplete)updateWriterStatus('而家到你寫喇！');}});});
 $('startQuiz').addEventListener('click',startQuiz);
 $('resetQuiz').addEventListener('click',startQuiz);
-$('exitWriting').addEventListener('click',()=>{$('writing').classList.remove('show');$('finish').classList.add('show');$('counter').textContent='完成旅程！';});
+$('exitWriting').addEventListener('click',showModeMenu);
 $('nextWrite').addEventListener('click',()=>{const list=lessonCharacters();if(writeIndex<list.length-1){writeIndex++;renderWrite();}else showLessonDone();});
 $('nextLesson').addEventListener('click',()=>{if(lessonIndex<TOTAL_LESSONS-1){lessonIndex++;localStorage.setItem(progressKey,String(lessonIndex));startWriting();}else{lessonIndex=TOTAL_LESSONS;localStorage.setItem(progressKey,String(TOTAL_LESSONS));showAllDone();}});
 $('repeatWriting').addEventListener('click',()=>{if(lessonIndex>=TOTAL_LESSONS){lessonIndex=0;localStorage.setItem(progressKey,'0');}startWriting();});
-$('backToGame').addEventListener('click',()=>{$('writeDone').classList.remove('show');$('finish').classList.add('show');$('counter').textContent='完成旅程！';});
-window.addEventListener('resize',()=>{if(!$('finish').classList.contains('show')){const stops=[...document.querySelectorAll('.stop')],road=document.querySelector('.road'),r=road.getBoundingClientRect(),a=stops[0].getBoundingClientRect(),z=stops[5].getBoundingClientRect();$('bus').style.left=Math.max(0,a.left-r.left+(z.left-a.left)*(index/5)+a.width/2-2)+'px';}});
-startNewTrip();
+$('backToGame').addEventListener('click',showModeMenu);
+window.addEventListener('resize',positionBus);
+$('chooseBus').addEventListener('click',selectBusMode);
+$('chooseWrite').addEventListener('click',selectWritingMode);
+$('modeMenuButton').addEventListener('click',showModeMenu);
+document.querySelectorAll('.difficulty-button').forEach(button=>button.addEventListener('click',()=>selectDifficulty(button.dataset.difficulty)));
+selectDifficulty(difficulty);
 </script>
 </body></html>
