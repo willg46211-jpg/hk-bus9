@@ -10,48 +10,167 @@
 *{box-sizing:border-box}html{min-height:100%;background:var(--paper)}body{margin:0;min-height:100vh;color:var(--ink);font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;background:radial-gradient(ellipse at 7% 6%,#fff0c6 0 6%,transparent 6.2%),radial-gradient(ellipse at 96% 22%,#e0f1e9 0 7%,transparent 7.2%),var(--paper)}
 button{font:inherit;color:inherit} .wrap{width:min(100%,760px);margin:0 auto;padding:20px 16px 28px}.mast{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:11px}.badge{display:grid;place-items:center;width:54px;height:54px;background:var(--yellow);border:3px solid var(--ink);border-radius:19px;font-size:31px;transform:rotate(-4deg);box-shadow:3px 4px 0 var(--ink)}h1{margin:0;font-size:clamp(25px,6vw,36px);line-height:1.15;letter-spacing:.02em}.sub{margin:7px 0 0;color:var(--muted);font-size:16px}.round-pill{border:2px solid var(--ink);border-radius:999px;padding:8px 12px;background:#fff;font-weight:800;white-space:nowrap;font-size:14px;box-shadow:2px 3px 0 var(--ink)}
 .route-card{position:relative;margin:20px 0 16px;padding:15px 18px 14px;background:var(--sky);border:2px solid var(--ink);border-radius:23px;overflow:hidden}.route-card:after{content:"";position:absolute;inset:auto -20px -42px;height:75px;background:#b5d8c5;border-radius:50% 50% 0 0;z-index:0}.route-label{position:relative;z-index:1;margin:0 0 12px;font-size:14px;font-weight:800;color:#3f6165}.road{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;min-height:45px;padding:0 2px}.road-line{position:absolute;left:16px;right:16px;top:21px;border-top:4px dotted #5c8587}.stop{position:relative;z-index:2;display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;background:#fff;color:var(--muted);font-size:13px;font-weight:900}.stop.done{background:var(--yellow);color:var(--ink)}.stop.current{background:var(--red);color:#fff;transform:scale(1.14)}.bus-marker{position:absolute;z-index:3;left:0;top:-12px;font-size:33px;line-height:1;transition:left .55s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(1px 2px 0 rgba(37,52,58,.18));pointer-events:none}
-.game{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:27px;padding:clamp(17px,4vw,26px);box-shadow:0 7px 0 #e9dcc8}.game-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.game-head h2{margin:0;font-size:clamp(20px,4vw,26px)}.sound-status{font-size:13px;color:var(--muted);font-weight:700;text-align:right}.prompt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:16px 10px 10px}.prompt-line{min-height:30px;margin:0;font-size:18px;font-weight:700;color:#53656a}.listen{min-height:62px;padding:12px 23px;border:3px solid var(--ink);border-radius:19px;background:var(--yellow);font-size:21px;font-weight:900;box-shadow:0 4px 0 var(--ink);cursor:pointer;touch-action:manipulation;transition:transform .12s,box-shadow .12s}.listen:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}button:focus-visible{outline:4px solid #168c8c;outline-offset:3px}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.choice{min-height:136px;border:2px solid #d9e0dc;border-radius:22px;background:#fbfcf8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;touch-action:manipulation;transition:transform .12s,border-color .12s,background .12s;box-shadow:0 3px 0 #e0e7e2}.choice:hover{transform:translateY(-2px);border-color:var(--teal)}.choice:active{transform:scale(.97)}.picture{font-size:clamp(48px,12vw,68px);line-height:1.1}.choice-label{font-size:16px;font-weight:900;color:#384a4e;min-height:22px}.choice[disabled]{cursor:default}.choice.correct{background:var(--mint);border-color:var(--green);box-shadow:0 3px 0 #9dc8ac}.choice.wrong{background:#fff0e8;border-color:#d29574;animation:nudge .23s linear 2}.feedback{min-height:34px;margin:16px 0 0;text-align:center;font-size:20px;font-weight:900;color:var(--green)}.feedback.try{color:var(--wrong)}.reveal{display:none;margin:9px auto 0;text-align:center}.reveal.show{display:block}.word{font-size:34px;font-weight:1000;letter-spacing:.03em}.jyutping{margin-top:3px;color:var(--muted);font-size:16px;font-weight:700}.next-row{display:flex;justify-content:center;margin-top:15px}.next{display:none;min-height:54px;padding:10px 22px;border:2px solid var(--ink);border-radius:17px;background:var(--teal);font-size:18px;font-weight:900;box-shadow:0 4px 0 var(--ink);cursor:pointer}.next.show{display:inline-flex;align-items:center;gap:8px}.next:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}.small-help{text-align:center;margin:17px 0 0;color:#78858a;font-size:14px;font-weight:600}.parent-cue{display:none;margin:10px auto 0;max-width:440px;padding:10px 12px;border-radius:14px;background:#fff6dc;color:#584a2b;text-align:center;font-size:15px;font-weight:800}.parent-cue.show{display:block}
+.game{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:27px;padding:clamp(17px,4vw,26px);box-shadow:0 7px 0 #e9dcc8}.game-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.game-head h2{margin:0;font-size:clamp(20px,4vw,26px)}.sound-status{font-size:13px;color:var(--muted);font-weight:700;text-align:right}.prompt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:16px 10px 10px}.prompt-line{min-height:30px;margin:0;font-size:18px;font-weight:700;color:#53656a}.listen{min-height:62px;padding:12px 23px;border:3px solid var(--ink);border-radius:19px;background:var(--yellow);font-size:21px;font-weight:900;box-shadow:0 4px 0 var(--ink);cursor:pointer;touch-action:manipulation;transition:transform .12s,box-shadow .12s}.listen:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}button:focus-visible{outline:4px solid #168c8c;outline-offset:3px}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.choice{min-height:136px;border:2px solid #d9e0dc;border-radius:22px;background:#fbfcf8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;touch-action:manipulation;transition:transform .12s,border-color .12s,background .12s;box-shadow:0 3px 0 #e0e7e2}.choice:hover{transform:translateY(-2px);border-color:var(--teal)}.choice:active{transform:scale(.97)}.picture{font-size:clamp(48px,12vw,68px);line-height:1.1}.char-picture{font-size:clamp(52px,14vw,78px);line-height:1.1;font-weight:900;color:#33484c}.choice-label{font-size:16px;font-weight:900;color:#384a4e;min-height:22px}.choice[disabled]{cursor:default}.choice.correct{background:var(--mint);border-color:var(--green);box-shadow:0 3px 0 #9dc8ac}.choice.wrong{background:#fff0e8;border-color:#d29574;animation:nudge .23s linear 2}.feedback{min-height:34px;margin:16px 0 0;text-align:center;font-size:20px;font-weight:900;color:var(--green)}.feedback.try{color:var(--wrong)}.reveal{display:none;margin:9px auto 0;text-align:center}.reveal.show{display:block}.word{font-size:34px;font-weight:1000;letter-spacing:.03em}.jyutping{margin-top:3px;color:var(--muted);font-size:16px;font-weight:700}.next-row{display:flex;justify-content:center;margin-top:15px}.next{display:none;min-height:54px;padding:10px 22px;border:2px solid var(--ink);border-radius:17px;background:var(--teal);font-size:18px;font-weight:900;box-shadow:0 4px 0 var(--ink);cursor:pointer}.next.show{display:inline-flex;align-items:center;gap:8px}.next:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}.small-help{text-align:center;margin:17px 0 0;color:#78858a;font-size:14px;font-weight:600}.parent-cue{display:none;margin:10px auto 0;max-width:440px;padding:10px 12px;border-radius:14px;background:#fff6dc;color:#584a2b;text-align:center;font-size:15px;font-weight:800}.parent-cue.show{display:block}
 .finish{display:none;text-align:center;padding:16px 5px 4px}.finish.show{display:block}.finish-emoji{font-size:64px;line-height:1.1}.finish h2{margin:8px 0 4px;font-size:29px}.finish p{margin:0 0 16px;font-size:17px;color:var(--muted);font-weight:700}.word-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0 19px}.word-chip{padding:10px 5px;border:1.5px solid var(--line);border-radius:15px;background:#fffdf8;font-weight:900}.word-chip span{display:block;font-size:28px}.word-chip small{display:block;margin-top:3px;font-size:14px;color:var(--muted)}.again{min-height:54px;padding:10px 22px;border:2px solid var(--ink);border-radius:17px;background:var(--yellow);font-size:18px;font-weight:900;box-shadow:0 4px 0 var(--ink);cursor:pointer}.footer{padding:16px 4px 0;text-align:center;color:#7c8788;font-size:13px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@keyframes nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@media(max-width:420px){.wrap{padding:15px 12px 22px}.mast{align-items:center}.badge{width:46px;height:46px;font-size:27px}.round-pill{font-size:12px;padding:7px 9px}.route-card{margin:16px 0 13px}.choices{gap:8px}.choice{min-height:118px;border-radius:18px}.choice-label{font-size:14px}.game-head h2{font-size:19px}.sound-status{font-size:12px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<style>
+.finish-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.write-start,.write-btn{min-height:52px;padding:9px 15px;border:2px solid var(--ink);border-radius:16px;background:var(--teal);font-size:17px;font-weight:900;box-shadow:0 4px 0 var(--ink);cursor:pointer;touch-action:manipulation}
+.write-start:active,.write-btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.write-start{background:var(--teal)}.write-btn.secondary{background:#fff}.write-btn.primary{background:var(--yellow)}
+.writing,.write-done{display:none;text-align:center;padding:14px 4px 4px}.writing.show,.write-done.show{display:block}
+.write-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}.write-heading h2{margin:0;font-size:25px}.write-count{padding:7px 11px;border:1.5px solid var(--ink);border-radius:99px;background:#fff6dc;font-size:14px;font-weight:900;white-space:nowrap}
+.write-order{margin:13px 0 6px;font-size:16px;font-weight:800;color:#43585b}.write-sample{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px auto 10px}.write-char{font-size:68px;line-height:1;font-weight:900;color:var(--red)}.write-sound{font-size:16px;color:var(--muted);font-weight:800}.write-sound strong{color:var(--ink)}
+.writing-board{position:relative;width:min(100%,320px);aspect-ratio:1;margin:12px auto 10px;border:2px solid var(--ink);border-radius:22px;overflow:hidden;background-color:#fff;background-image:linear-gradient(to right,transparent calc(50% - 1px),#edf1ed 50%,transparent calc(50% + 1px)),linear-gradient(to bottom,transparent calc(50% - 1px),#edf1ed 50%,transparent calc(50% + 1px));touch-action:none;user-select:none;-webkit-user-select:none}
+.writing-board svg{display:block;width:100%;height:100%;touch-action:none!important;user-select:none;-webkit-user-select:none}
+.write-feedback{min-height:26px;margin:5px 0 10px;color:var(--green);font-size:17px;font-weight:900}.write-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:9px}.write-note{margin:11px 0 0;color:var(--muted);font-size:13px;font-weight:700}.write-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:15px 0}.write-chip{padding:8px 3px;border:1.5px solid var(--line);border-radius:13px;background:#fffdf8;font-size:25px;font-weight:900}.write-chip small{display:block;font-size:12px;color:var(--muted)}
+.write-btn:disabled{opacity:.55;cursor:default}.credits{display:block;margin-top:6px;font-size:10px;line-height:1.5;color:#7c8788}.credits a{color:#536b70}
+@media(max-width:420px){.finish-actions{gap:8px}.write-start,.write-btn{font-size:15px;padding:8px 10px}.write-heading h2{font-size:20px}.write-count{font-size:11px;padding:6px 8px}.writing-board{width:min(100%,285px)}.write-char{font-size:58px}.write-list{gap:5px}.write-chip{font-size:23px}.write-chip small{font-size:11px}}
+</style>
+<style id="picture-book-style">
+.landscape{position:relative;z-index:1;overflow:hidden;margin:8px 0 4px;border:2px solid var(--ink);border-radius:18px;background:#c8efff;box-shadow:0 3px 0 rgba(37,52,58,.12)}
+.landscape svg{display:block;width:100%;height:auto}
+.art-cloud{animation:cloud-drift 7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.picture-bus{animation:bus-bob 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes cloud-drift{to{transform:translateX(7px)}}
+@keyframes bus-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.road{min-height:45px;padding:0 2px}
+.prompt{flex-direction:row;justify-content:center;text-align:center;gap:clamp(8px,3vw,18px);padding:15px 7px 10px}
+#promptBuddy{display:block;flex:0 0 clamp(76px,22vw,100px);width:clamp(76px,22vw,100px);height:auto;filter:drop-shadow(0 3px 0 rgba(37,52,58,.12))}
+.buddy-body{animation:buddy-bob 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes buddy-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.prompt-content{display:flex;min-width:0;flex:1;flex-direction:column;align-items:center;gap:10px}
+.prompt-line{min-height:0}
+.reward-art{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 4px;color:#7a5a18;font-size:14px;font-weight:900}
+.reward-art svg{width:104px;height:52px;overflow:visible}
+.reward-star{animation:star-pop .55s cubic-bezier(.2,1.5,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes star-pop{from{transform:scale(.2) rotate(-22deg)}to{transform:scale(1) rotate(0)}}
+@media(max-width:420px){.landscape{border-radius:15px}.prompt{gap:7px;padding-left:0;padding-right:0}#promptBuddy{flex-basis:76px;width:76px}.listen{padding:10px 15px;font-size:19px}.reward-art{font-size:13px}.reward-art svg{width:92px;height:46px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="mast">
-    <div class="brand"><div class="badge" aria-hidden="true">🚌</div><div><h1>小小巴士去公園</h1><p class="sub">聽一聽，揀啱嘅公仔！</p></div></div>
+    <div class="brand"><div class="badge" aria-hidden="true">🚌</div><div><h1>小小巴士去公園</h1><p class="sub">聽一聽，認出中文字！</p></div></div>
     <div class="round-pill" id="counter">第 1 站・共 6 站</div>
   </header>
   <section class="route-card" aria-label="巴士路線">
-    <p class="route-label">沿住英國小路出發</p>
+    <p class="route-label" id="routeLabel">600個字站・每次隨機抽6站</p>
+    <div class="landscape" role="img" aria-label="紅色雙層巴士載住小兔仔，穿過草地、樹木和花朵去公園">
+      <svg id="journeyIllustration" viewBox="0 0 760 210" aria-hidden="true" focusable="false">
+        <rect width="760" height="210" fill="#c8efff"/>
+        <circle cx="676" cy="42" r="27" fill="#ffd166" stroke="#25343a" stroke-width="3"/>
+        <circle cx="667" cy="39" r="2.5" fill="#25343a"/><circle cx="685" cy="39" r="2.5" fill="#25343a"/><path d="M667 49 Q676 57 685 49" fill="none" stroke="#25343a" stroke-width="2.5" stroke-linecap="round"/>
+        <g class="art-cloud" fill="#fff" stroke="#7195a0" stroke-width="3" stroke-linejoin="round">
+          <path d="M55 55 Q44 54 44 44 Q44 34 55 33 Q59 18 75 20 Q89 20 93 34 Q108 32 111 45 Q113 56 101 58Z"/>
+          <path d="M523 52 Q514 51 514 43 Q514 35 524 34 Q527 23 540 24 Q552 24 555 35 Q568 33 570 44 Q572 53 562 55Z"/>
+        </g>
+        <path d="M0 129 Q108 83 226 127 T461 122 T760 111 V210 H0Z" fill="#a5dba8"/>
+        <path d="M0 153 Q138 119 270 151 T518 145 T760 145 V210 H0Z" fill="#75c487"/>
+        <g stroke="#25343a" stroke-width="3" stroke-linejoin="round">
+          <path d="M76 124 V83 L112 58 L148 83 V127Z" fill="#ffe1a8"/>
+          <path d="M67 85 L112 53 L157 85" fill="none" stroke="#dc7056" stroke-width="8" stroke-linecap="round"/>
+          <rect x="88" y="91" width="17" height="20" rx="2" fill="#c8efff"/><rect x="119" y="91" width="17" height="20" rx="2" fill="#c8efff"/><rect x="105" y="110" width="16" height="17" rx="2" fill="#dc7056"/>
+        </g>
+        <g stroke="#477959" stroke-width="5" stroke-linecap="round">
+          <path d="M195 144 V103"/><path d="M574 146 V92"/><path d="M714 149 V112"/>
+        </g>
+        <g fill="#4f9f69" stroke="#477959" stroke-width="3">
+          <circle cx="183" cy="98" r="22"/><circle cx="206" cy="86" r="26"/><circle cx="228" cy="100" r="21"/>
+          <circle cx="553" cy="91" r="21"/><circle cx="577" cy="77" r="27"/><circle cx="602" cy="93" r="22"/>
+          <circle cx="700" cy="108" r="19"/><circle cx="719" cy="98" r="22"/><circle cx="737" cy="110" r="17"/>
+        </g>
+        <ellipse cx="245" cy="159" rx="40" ry="10" fill="#8ed8e8" stroke="#397e8d" stroke-width="3"/>
+        <g stroke="#25343a" stroke-width="2.5" stroke-linejoin="round">
+          <ellipse cx="247" cy="156" rx="12" ry="7" fill="#fff5d8"/><circle cx="254" cy="150" r="6" fill="#fff5d8"/><path d="M259 151 l9 3 -9 3" fill="#f2a451"/>
+          <circle cx="255" cy="149" r="1.5" fill="#25343a"/>
+        </g>
+        <path d="M0 178 Q145 170 290 178 T580 178 T760 174 V210 H0Z" fill="#525a6b"/>
+        <path d="M0 178 Q145 170 290 178 T580 178 T760 174" fill="none" stroke="#25343a" stroke-width="4"/>
+        <path d="M25 197 H112 M175 197 H260 M323 197 H408 M471 197 H556 M619 197 H704" stroke="#fff4c8" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 9"/>
+        <g class="picture-bus" stroke="#25343a" stroke-width="3.5" stroke-linejoin="round">
+          <path d="M307 101 Q307 91 319 91 H453 Q471 91 471 109 V163 H302 V106 Q302 101 307 101Z" fill="#e65349"/>
+          <path d="M315 101 H449 Q457 101 457 110 V128 H315Z" fill="#bdebf2"/>
+          <path d="M313 135 H442 V155 H313Z" fill="#bdebf2"/>
+          <path d="M447 133 H466 V159 H447Z" fill="#9bdce8"/>
+          <path d="M316 130 H443" stroke="#fff0c0" stroke-width="4"/>
+          <rect x="322" y="96" width="35" height="8" rx="3" fill="#ffd166"/>
+          <path d="M368 112 Q375 102 383 112" fill="none" stroke="#25343a" stroke-width="2.5"/>
+          <circle cx="375" cy="117" r="6" fill="#f7c68b" stroke="#25343a" stroke-width="2"/>
+          <path d="M371 112 l-1 -6 M379 112 l2 -6" stroke="#f7c68b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M447 136 h18" stroke="#25343a" stroke-width="2.5"/>
+          <circle cx="462" cy="151" r="4" fill="#ffd166"/>
+          <circle cx="337" cy="165" r="13" fill="#343c49"/><circle cx="337" cy="165" r="5" fill="#e4e8dd"/>
+          <circle cx="438" cy="165" r="13" fill="#343c49"/><circle cx="438" cy="165" r="5" fill="#e4e8dd"/>
+        </g>
+        <g fill="#fff2b8" stroke="#477959" stroke-width="2">
+          <path d="M43 162 q8 -13 16 0 q8 -13 16 0 q-8 13 -16 3 q-8 10 -16 -3Z"/>
+          <path d="M628 158 q7 -12 14 0 q7 -12 14 0 q-7 12 -14 3 q-7 9 -14 -3Z"/>
+          <path d="M163 167 q6 -10 12 0 q6 -10 12 0 q-6 10 -12 2 q-6 8 -12 -2Z"/>
+        </g>
+        <g fill="#fff" stroke="#25343a" stroke-width="2.5" stroke-linecap="round">
+          <path d="M134 68 q10 -10 20 0 M155 68 q10 -10 20 0" fill="none"/>
+        </g>
+      </svg>
+    </div>
     <div class="road"><div class="road-line"></div><span class="bus-marker" id="bus" aria-hidden="true">🚌</span><div class="stop current" data-stop="0">1</div><div class="stop" data-stop="1">2</div><div class="stop" data-stop="2">3</div><div class="stop" data-stop="3">4</div><div class="stop" data-stop="4">5</div><div class="stop" data-stop="5">6</div></div>
   </section>
   <main class="game">
     <div id="playArea">
-      <div class="game-head"><h2>聽清楚，揀一樣！</h2><div class="sound-status" id="voiceStatus">撳喇叭聽題目</div></div>
-      <div class="prompt"><p class="prompt-line" id="promptLine">小巴士準備好喇！</p><button class="listen" id="listenBtn" type="button">🔊 聽題目</button></div>
-      <div class="choices" id="choices" role="group" aria-label="揀一個公仔"></div>
+      <div class="game-head"><h2>聽清楚，揀一個字！</h2><div class="sound-status" id="voiceStatus">撳喇叭聽題目</div></div>
+      <div class="prompt">
+        <svg id="promptBuddy" viewBox="0 0 130 130" aria-hidden="true" focusable="false">
+          <circle cx="65" cy="65" r="59" fill="#fff1c8" stroke="#25343a" stroke-width="3"/>
+          <g class="buddy-body" stroke="#25343a" stroke-width="3" stroke-linejoin="round">
+            <ellipse cx="59" cy="102" rx="29" ry="20" fill="#e98952"/><path d="M38 102 Q58 84 80 101 L78 119 H42Z" fill="#68b8b0"/>
+            <circle cx="39" cy="44" r="15" fill="#e98952"/><circle cx="89" cy="44" r="15" fill="#e98952"/>
+            <circle cx="64" cy="60" r="35" fill="#f0a56d"/>
+            <ellipse cx="64" cy="73" rx="20" ry="14" fill="#fff4df"/>
+            <circle cx="52" cy="58" r="3.5" fill="#25343a"/><circle cx="76" cy="58" r="3.5" fill="#25343a"/>
+            <ellipse cx="64" cy="69" rx="4" ry="3" fill="#25343a"/><path d="M59 77 Q64 82 69 77" fill="none" stroke-linecap="round"/>
+            <circle cx="44" cy="71" r="5" fill="#f08a83" stroke="none"/><circle cx="84" cy="71" r="5" fill="#f08a83" stroke="none"/>
+            <path d="M43 97 Q29 103 31 111 M81 97 Q92 91 98 95" fill="none" stroke-linecap="round" stroke-width="6"/>
+            <rect x="91" y="77" width="25" height="29" rx="4" fill="#fff" transform="rotate(8 91 77)"/>
+            <path d="M101 85 l2 5 5 1 -4 3 1 5 -4 -3 -4 2 2 -5 -3 -4 5 1Z" fill="#ffd166" stroke-width="1.5"/>
+          </g>
+          <path d="M20 31 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 2 -6 -5 -4 6 -1Z" fill="#ffd166" stroke="#25343a" stroke-width="2"/>
+        </svg>
+        <div class="prompt-content"><p class="prompt-line" id="promptLine">小巴士準備好喇！</p><button class="listen" id="listenBtn" type="button">🔊 聽題目</button></div>
+      </div>
+      <div class="choices" id="choices" role="group" aria-label="揀一個字"></div>
       <p class="feedback" id="feedback" aria-live="polite"></p>
-      <div class="reveal" id="reveal"><div class="word" id="word"></div><div class="jyutping" id="jyutping"></div></div>
+      <div class="reveal" id="reveal">
+        <div class="reward-art"><svg id="rewardIllustration" viewBox="0 0 110 48" aria-hidden="true" focusable="false"><g class="reward-star"><path d="M31 5 L38 19 L54 21 L42 32 L45 47 L31 39 L17 47 L20 32 L8 21 L24 19Z" fill="#ffd166" stroke="#25343a" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="25" r="1.8" fill="#25343a"/><circle cx="36" cy="25" r="1.8" fill="#25343a"/><path d="M27 31 Q31 35 36 31" fill="none" stroke="#25343a" stroke-width="2" stroke-linecap="round"/></g><circle cx="72" cy="13" r="4" fill="#e65349"/><circle cx="91" cy="30" r="5" fill="#68b8b0"/><path d="M70 35 l3 5 6 1 -5 4 1 3 -5 -3 -5 3 2 -6 -5 -4 6 -1Z" fill="#ffd166" stroke="#25343a" stroke-width="1.5"/></svg><span>叮！收集到一粒星星！</span></div>
+        <div class="word" id="word"></div><div class="jyutping" id="jyutping"></div>
+      </div>
       <div class="parent-cue" id="parentCue"></div>
       <div class="next-row"><button class="next" id="nextBtn" type="button">下一站 ➜</button></div>
       <p class="small-help" id="smallHelp">揀錯都唔緊要，再試吓！</p>
     </div>
     <section class="finish" id="finish" aria-live="polite">
-      <div class="finish-emoji">🎉🚌🌳</div><h2>全部到達喇！</h2><p>你學識咗六個詞語，叻叻！</p>
+      <div class="finish-emoji">🎉🚌🌳</div><h2>全部到達喇！</h2><p id="finishMessage">今次隨機抽咗6個字，叻叻！</p>
       <div class="word-list" id="wordList"></div>
-      <button class="again" id="againBtn" type="button">再玩一次</button>
+      <div class="finish-actions"><button class="write-start" id="writeStartBtn" type="button">✍️ 練習寫字</button><button class="again" id="againBtn" type="button">再抽6題</button></div>
+    </section>
+    <section class="writing" id="writing" aria-live="polite">
+      <div class="write-heading"><h2>寫字小站 ✍️</h2><div class="write-count" id="writeCounter">第 1 課・字 1/10</div></div>
+      <p class="write-order" id="writeOrder">600個字，每課10個。睇示範，再跟住寫。</p>
+      <div class="write-sample"><div class="write-char" id="writeChar">一</div><div class="write-sound">粵拼：<strong id="writeSound">jat1</strong></div></div>
+      <div class="writing-board" id="characterTarget" aria-label="中文字筆順練習"></div>
+      <p class="write-feedback" id="writeFeedback" aria-live="polite">先睇筆順示範，再用手指寫。</p>
+      <div class="write-controls"><button class="write-btn secondary" id="showStroke" type="button">示範筆順</button><button class="write-btn primary" id="startQuiz" type="button">我來寫</button><button class="write-btn secondary" id="resetQuiz" type="button">再寫一次</button><button class="write-btn primary" id="nextWrite" type="button">下一個字 ➜</button><button class="write-btn secondary" id="exitWriting" type="button">返去巴士</button></div>
+      <p class="write-note">寫錯唔緊要；按「示範筆順」再睇一次。唔識可以跳過。</p>
+    </section>
+    <section class="write-done" id="writeDone" aria-live="polite">
+      <div class="finish-emoji">🎉✍️⭐</div><h2 id="writeDoneTitle">呢課完成！</h2><p id="writeDoneMessage">你寫得好好，叻叻！</p>
+      <div class="write-list" id="writeList"></div>
+      <div class="finish-actions"><button class="write-btn primary" id="nextLesson" type="button">下一課 ➜</button><button class="write-btn secondary" id="repeatWriting" type="button">再寫呢一課</button><button class="write-btn secondary" id="backToGame" type="button">返去巴士</button></div>
     </section>
   </main>
-  <p class="footer">廣東話小遊戲・慢慢聽，慢慢講 💛</p>
+  <p class="footer">廣東話小遊戲・慢慢聽，慢慢講 💛<small class="credits">字庫選字與筆畫數參考 <a href="https://api.taiwanmandarin.com/characters" target="_blank" rel="noopener">Taiwan Mandarin Character API</a>；粵拼讀音改編自 <a href="https://github.com/amadeusine/cc-canto-data" target="_blank" rel="noopener">CC-Canto</a>（詞條統計整理，<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>）；筆順工具及資料：<a href="https://github.com/chanind/hanzi-writer-data" target="_blank" rel="noopener">Hanzi Writer Data</a>（<a href="https://github.com/chanind/hanzi-writer-data/blob/master/ARPHICPL.TXT" target="_blank" rel="noopener">ARPHIC PUBLIC LICENSE</a>）。</small></p>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
 <script>
-const words=[
- {word:'巴士',jyut:'baa1 si2',emoji:'🚌'},
- {word:'雨傘',jyut:'jyu5 saan3',emoji:'☂️'},
- {word:'雨靴',jyut:'jyu5 hyut3',emoji:'🥾'},
- {word:'小狗',jyut:'siu2 gau2',emoji:'🐶'},
- {word:'蘋果',jyut:'ping4 gwo2',emoji:'🍎'},
- {word:'郵筒',jyut:'jau4 tung4',emoji:'📮'}
-];
 let index=0, locked=false, voice=null, voiceAvailable=false;
 const $=id=>document.getElementById(id);
 function getVoices(){
@@ -68,8 +187,8 @@ if('speechSynthesis' in window){chooseVoice();window.speechSynthesis.onvoicescha
 function speak(text){
  chooseVoice();
  if(!voiceAvailable){
-   const w=words[index];
-   $('parentCue').innerHTML='大人請讀一讀：<strong>'+w.word+'</strong>（'+w.jyut+'）';
+   const w=tripQuestions[index];
+   $('parentCue').innerHTML='大人請讀一讀：<strong>'+w.char+'</strong>（'+w.jyut+'）';
    $('parentCue').classList.add('show');
    $('voiceStatus').textContent='呢部手機未有廣東話語音';
    return;
@@ -80,35 +199,118 @@ function speak(text){
  window.speechSynthesis.speak(u);
 }
 function shuffledChoices(target){
- const others=words.filter((_,i)=>i!==target).sort((a,b)=>((a.word.charCodeAt(0)*7+index)%11)-((b.word.charCodeAt(0)*7+index)%11)).slice(0,2);
- const arr=[words[target],...others];
- const offset=(index*2+1)%3;return arr.slice(offset).concat(arr.slice(0,offset));
+ const others=randomSample(CHARACTER_BANK.filter(item=>item.char!==target.char),2);
+ return shuffleArray([target,...others]);
 }
 function render(){
- locked=false;const target=words[index];
- $('counter').textContent='第 '+(index+1)+' 站・共 6 站';
- $('promptLine').textContent=index===0?'小巴士準備好喇！':'再聽一次，搵啱嘅公仔！';
- $('feedback').textContent='';$('feedback').className='feedback';$('reveal').classList.remove('show');$('parentCue').classList.remove('show');$('nextBtn').classList.remove('show');$('nextBtn').textContent=index===words.length-1?'去公園慶祝 🎉':'下一站 ➜';$('smallHelp').style.display='block';
+ locked=false;const target=tripQuestions[index];
+ const stationNumber=tripStartIndex+index+1;
+ $('counter').textContent='第 '+stationNumber+' 站・共 600 站';
+ $('routeLabel').textContent='600個字站・今次第 '+(tripStartIndex+1)+'–'+(tripStartIndex+tripQuestions.length)+' 站';
+ $('promptLine').textContent=index===0?'小巴士準備好喇！聽題目！':'再聽一次，認出呢個字！';
+ $('feedback').textContent='';$('feedback').className='feedback';$('reveal').classList.remove('show');$('parentCue').classList.remove('show');$('nextBtn').classList.remove('show');$('nextBtn').textContent=index===tripQuestions.length-1?'完成今次旅程 🎉':'下一站 ➜';$('smallHelp').style.display='block';
  document.querySelectorAll('.stop').forEach((s,i)=>{s.classList.toggle('current',i===index);s.classList.toggle('done',i<index)});
  const road=document.querySelector('.road');const stops=[...document.querySelectorAll('.stop')];const r=road.getBoundingClientRect(),first=stops[0].getBoundingClientRect(),last=stops[5].getBoundingClientRect();const x=first.left-r.left+(last.left-first.left)*(index/5)+first.width/2-2; $('bus').style.left=Math.max(0,x)+'px';
  $('choices').innerHTML='';
- shuffledChoices(index).forEach(option=>{
-  const b=document.createElement('button');b.type='button';b.className='choice';b.dataset.word=option.word;b.setAttribute('aria-label','公仔');
-  b.innerHTML='<span class="picture" aria-hidden="true">'+option.emoji+'</span><span class="choice-label">？</span>';
+ shuffledChoices(target).forEach(option=>{
+  const b=document.createElement('button');b.type='button';b.className='choice';b.dataset.char=option.char;b.setAttribute('aria-label','字 '+option.char);
+  b.innerHTML='<span class="char-picture" aria-hidden="true">'+option.char+'</span>';
   b.addEventListener('click',()=>pick(option,b));$('choices').appendChild(b);
  });
 }
-function pick(option,button){
- if(locked)return;const target=words[index];
- if(option.word!==target.word){button.classList.add('wrong');$('feedback').textContent='差少少，再試吓！';$('feedback').className='feedback try';setTimeout(()=>button.classList.remove('wrong'),600);return;}
- locked=true;document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b.dataset.word===target.word){b.classList.add('correct');b.querySelector('.choice-label').textContent=target.word;}});
- $('feedback').textContent='啱喇！你搵到「'+target.word+'」！';$('feedback').className='feedback';$('word').textContent=target.word;$('jyutping').textContent=target.jyut;$('reveal').classList.add('show');$('nextBtn').classList.add('show');$('smallHelp').style.display='none';
- $('promptLine').textContent='聽多一次，跟住講！';speak('啱喇！'+target.word+'。跟住講：'+target.word+'。');
+function finishTrip(){
+ $('playArea').style.display='none';$('finish').classList.add('show');
+ const first=tripStartIndex+1,last=tripStartIndex+tripQuestions.length;
+ $('counter').textContent='第 '+first+'–'+last+' 站完成';
+ $('finishMessage').textContent='今次完成咗第 '+first+' 至 '+last+' 站，認識咗6個字，叻叻！';
+ document.querySelectorAll('.stop').forEach(s=>{s.classList.remove('current');s.classList.add('done')});
+ $('wordList').innerHTML=tripQuestions.map(w=>'<div class="word-chip"><span>'+w.char+'</span><small>'+w.jyut+'</small></div>').join('');
 }
-$('listenBtn').addEventListener('click',()=>{const w=words[index];speak('請搵出'+w.word+'呀！');$('promptLine').textContent='聽清楚，揀一樣！';});
-$('nextBtn').addEventListener('click',()=>{if(!locked)return;if(index<words.length-1){index++;render();}else{ $('playArea').style.display='none';$('finish').classList.add('show');$('counter').textContent='完成旅程！';document.querySelectorAll('.stop').forEach(s=>{s.classList.remove('current');s.classList.add('done')});$('wordList').innerHTML=words.map(w=>'<div class="word-chip"><span>'+w.emoji+'</span>'+w.word+'<small>'+w.jyut+'</small></div>').join('');}});
-$('againBtn').addEventListener('click',()=>{index=0;$('finish').classList.remove('show');$('playArea').style.display='block';render();});
-window.addEventListener('resize',()=>{if(!$('finish').classList.contains('show')){const i=index;const stops=[...document.querySelectorAll('.stop')],road=document.querySelector('.road'),r=road.getBoundingClientRect(),a=stops[0].getBoundingClientRect(),z=stops[5].getBoundingClientRect();$('bus').style.left=Math.max(0,a.left-r.left+(z.left-a.left)*(i/5)+a.width/2-2)+'px';}});
-render();
+function pick(option,button){
+ if(locked)return;const target=tripQuestions[index];
+ if(option.char!==target.char){button.classList.add('wrong');$('feedback').textContent='差少少，再試吓！';$('feedback').className='feedback try';setTimeout(()=>button.classList.remove('wrong'),600);return;}
+ locked=true;document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b.dataset.char===target.char)b.classList.add('correct');});
+ $('feedback').textContent='啱喇！你搵到「'+target.char+'」！';$('feedback').className='feedback';$('word').textContent=target.char;$('jyutping').textContent=target.jyut;$('reveal').classList.add('show');$('nextBtn').classList.add('show');$('smallHelp').style.display='none';
+ $('promptLine').textContent='聽多一次，跟住讀！';speak('啱喇！'+target.char+'。');
+}
+$('listenBtn').addEventListener('click',()=>{const w=tripQuestions[index];speak('請搵出'+w.char+'呀！');$('promptLine').textContent='聽清楚，揀一個字！';});
+$('nextBtn').addEventListener('click',()=>{if(!locked)return;if(index<tripQuestions.length-1){index++;render();}else finishTrip();});
+$('againBtn').addEventListener('click',startNewTrip);
+
+const CHARACTER_BANK=[{"char":"一","jyut":"jat1"},{"char":"二","jyut":"ji6"},{"char":"三","jyut":"saam1"},{"char":"人","jyut":"jan4"},{"char":"口","jyut":"hau2"},{"char":"大","jyut":"daai6"},{"char":"小","jyut":"siu2"},{"char":"上","jyut":"soeng6"},{"char":"下","jyut":"haa6"},{"char":"日","jyut":"jat6"},{"char":"了","jyut":"liu5"},{"char":"力","jyut":"lik6"},{"char":"十","jyut":"sap6"},{"char":"入","jyut":"jap6"},{"char":"又","jyut":"jau6"},{"char":"九","jyut":"gau2"},{"char":"八","jyut":"baat3"},{"char":"七","jyut":"cat1"},{"char":"也","jyut":"jaa5"},{"char":"子","jyut":"zi2"},{"char":"之","jyut":"zi1"},{"char":"及","jyut":"kap6"},{"char":"工","jyut":"gung1"},{"char":"已","jyut":"ji5"},{"char":"己","jyut":"gei2"},{"char":"女","jyut":"neoi5"},{"char":"才","jyut":"coi4"},{"char":"山","jyut":"saan1"},{"char":"士","jyut":"si6"},{"char":"土","jyut":"tou2"},{"char":"千","jyut":"cin1"},{"char":"不","jyut":"bat1"},{"char":"中","jyut":"zung1"},{"char":"以","jyut":"ji5"},{"char":"心","jyut":"sam1"},{"char":"天","jyut":"tin1"},{"char":"方","jyut":"fong1"},{"char":"分","jyut":"fan1"},{"char":"公","jyut":"gung1"},{"char":"文","jyut":"man4"},{"char":"月","jyut":"jyut6"},{"char":"手","jyut":"sau2"},{"char":"化","jyut":"faa3"},{"char":"內","jyut":"noi6"},{"char":"水","jyut":"seoi2"},{"char":"比","jyut":"bei2"},{"char":"元","jyut":"jyun4"},{"char":"太","jyut":"taai3"},{"char":"今","jyut":"gam1"},{"char":"少","jyut":"siu2"},{"char":"什","jyut":"zaap6"},{"char":"反","jyut":"faan2"},{"char":"五","jyut":"ng5"},{"char":"友","jyut":"jau5"},{"char":"片","jyut":"pin2"},{"char":"引","jyut":"jan5"},{"char":"六","jyut":"luk6"},{"char":"父","jyut":"fu6"},{"char":"王","jyut":"wong4"},{"char":"仍","jyut":"jing4"},{"char":"支","jyut":"zi1"},{"char":"火","jyut":"fo2"},{"char":"夫","jyut":"fu1"},{"char":"切","jyut":"cit3"},{"char":"他","jyut":"taa1"},{"char":"出","jyut":"ceot1"},{"char":"生","jyut":"saang1"},{"char":"可","jyut":"ho2"},{"char":"台","jyut":"toi4"},{"char":"用","jyut":"jung6"},{"char":"民","jyut":"man4"},{"char":"去","jyut":"heoi3"},{"char":"主","jyut":"zyu2"},{"char":"本","jyut":"bun2"},{"char":"市","jyut":"si5"},{"char":"外","jyut":"ngoi6"},{"char":"只","jyut":"zi2"},{"char":"加","jyut":"gaa1"},{"char":"示","jyut":"si6"},{"char":"正","jyut":"zing3"},{"char":"立","jyut":"laap6"},{"char":"由","jyut":"jau4"},{"char":"代","jyut":"doi6"},{"char":"打","jyut":"daa2"},{"char":"北","jyut":"bak1"},{"char":"平","jyut":"ping4"},{"char":"目","jyut":"muk6"},{"char":"未","jyut":"mei6"},{"char":"四","jyut":"sei3"},{"char":"世","jyut":"sai3"},{"char":"它","jyut":"taa1"},{"char":"包","jyut":"baau1"},{"char":"必","jyut":"bit1"},{"char":"且","jyut":"ce2"},{"char":"司","jyut":"si1"},{"char":"白","jyut":"baak6"},{"char":"失","jyut":"sat1"},{"char":"母","jyut":"mou5"},{"char":"另","jyut":"ling6"},{"char":"功","jyut":"gung1"},{"char":"半","jyut":"bun3"},{"char":"史","jyut":"si2"},{"char":"布","jyut":"bou3"},{"char":"令","jyut":"ling6"},{"char":"乎","jyut":"fu4"},{"char":"有","jyut":"jau5"},{"char":"在","jyut":"zoi6"},{"char":"年","jyut":"nin4"},{"char":"地","jyut":"dei6"},{"char":"自","jyut":"zi6"},{"char":"成","jyut":"sing4"},{"char":"多","jyut":"do1"},{"char":"而","jyut":"ji4"},{"char":"好","jyut":"hou2"},{"char":"行","jyut":"hang4"},{"char":"因","jyut":"jan1"},{"char":"她","jyut":"taa1"},{"char":"如","jyut":"jyu4"},{"char":"那","jyut":"naa5"},{"char":"同","jyut":"tung4"},{"char":"全","jyut":"cyun4"},{"char":"此","jyut":"ci2"},{"char":"名","jyut":"ming4"},{"char":"回","jyut":"wui4"},{"char":"合","jyut":"hap6"},{"char":"次","jyut":"ci3"},{"char":"再","jyut":"zoi3"},{"char":"老","jyut":"lou5"},{"char":"至","jyut":"zi3"},{"char":"任","jyut":"jam6"},{"char":"先","jyut":"sin1"},{"char":"向","jyut":"hoeng3"},{"char":"安","jyut":"on1"},{"char":"式","jyut":"sik1"},{"char":"西","jyut":"sai1"},{"char":"各","jyut":"gok3"},{"char":"色","jyut":"sik1"},{"char":"交","jyut":"gaau1"},{"char":"光","jyut":"gwong1"},{"char":"共","jyut":"gung6"},{"char":"件","jyut":"gin6"},{"char":"收","jyut":"sau1"},{"char":"百","jyut":"baak3"},{"char":"考","jyut":"haau2"},{"char":"吃","jyut":"hek3"},{"char":"死","jyut":"sei2"},{"char":"早","jyut":"zou2"},{"char":"字","jyut":"zi6"},{"char":"存","jyut":"cyun4"},{"char":"列","jyut":"lit6"},{"char":"防","jyut":"fong4"},{"char":"似","jyut":"ci5"},{"char":"我","jyut":"ngo5"},{"char":"作","jyut":"zok3"},{"char":"你","jyut":"nei5"},{"char":"但","jyut":"daan6"},{"char":"沒","jyut":"mut6"},{"char":"更","jyut":"gaang1"},{"char":"身","jyut":"san1"},{"char":"車","jyut":"ce1"},{"char":"位","jyut":"wai2"},{"char":"把","jyut":"baa2"},{"char":"見","jyut":"gin3"},{"char":"每","jyut":"mui5"},{"char":"利","jyut":"lei6"},{"char":"近","jyut":"gan6"},{"char":"別","jyut":"bit6"},{"char":"社","jyut":"se5"},{"char":"何","jyut":"ho4"},{"char":"走","jyut":"zau2"},{"char":"完","jyut":"jyun4"},{"char":"求","jyut":"kau4"},{"char":"花","jyut":"faa1"},{"char":"改","jyut":"goi2"},{"char":"即","jyut":"zik1"},{"char":"住","jyut":"zyu6"},{"char":"局","jyut":"guk6"},{"char":"告","jyut":"gou3"},{"char":"決","jyut":"kyut3"},{"char":"言","jyut":"jin4"},{"char":"助","jyut":"zo6"},{"char":"投","jyut":"tau4"},{"char":"形","jyut":"jing4"},{"char":"快","jyut":"faai3"},{"char":"男","jyut":"naam4"},{"char":"步","jyut":"bou6"},{"char":"希","jyut":"hei1"},{"char":"找","jyut":"zaau2"},{"char":"究","jyut":"gau3"},{"char":"系","jyut":"hai6"},{"char":"技","jyut":"gei6"},{"char":"克","jyut":"hak1"},{"char":"角","jyut":"gok3"},{"char":"低","jyut":"dai1"},{"char":"否","jyut":"fau2"},{"char":"足","jyut":"zuk1"},{"char":"里","jyut":"lei5"},{"char":"的","jyut":"dik1"},{"char":"到","jyut":"dou3"},{"char":"來","jyut":"loi4"},{"char":"和","jyut":"wo4"},{"char":"長","jyut":"coeng4"},{"char":"事","jyut":"si6"},{"char":"於","jyut":"jyu1"},{"char":"所","jyut":"so2"},{"char":"法","jyut":"faat3"},{"char":"表","jyut":"biu2"},{"char":"定","jyut":"ding6"},{"char":"者","jyut":"ze2"},{"char":"其","jyut":"kei4"},{"char":"兩","jyut":"loeng5"},{"char":"或","jyut":"waak6"},{"char":"些","jyut":"se1"},{"char":"並","jyut":"bing3"},{"char":"性","jyut":"sing3"},{"char":"知","jyut":"zi1"},{"char":"明","jyut":"ming4"},{"char":"果","jyut":"gwo2"},{"char":"受","jyut":"sau6"},{"char":"物","jyut":"mat6"},{"char":"金","jyut":"gam1"},{"char":"建","jyut":"gin3"},{"char":"使","jyut":"sai2"},{"char":"東","jyut":"dung1"},{"char":"放","jyut":"fong3"},{"char":"府","jyut":"fu2"},{"char":"直","jyut":"zik6"},{"char":"非","jyut":"fei1"},{"char":"兒","jyut":"ji4"},{"char":"門","jyut":"mun4"},{"char":"往","jyut":"wong5"},{"char":"空","jyut":"hung1"},{"char":"治","jyut":"zi6"},{"char":"服","jyut":"fuk6"},{"char":"始","jyut":"ci2"},{"char":"取","jyut":"ceoi2"},{"char":"制","jyut":"zai3"},{"char":"命","jyut":"meng6"},{"char":"林","jyut":"lam4"},{"char":"例","jyut":"lai6"},{"char":"官","jyut":"gun1"},{"char":"具","jyut":"geoi6"},{"char":"英","jyut":"jing1"},{"char":"育","jyut":"juk6"},{"char":"房","jyut":"fong2"},{"char":"易","jyut":"jik6"},{"char":"爭","jyut":"zang1"},{"char":"委","jyut":"wai2"},{"char":"念","jyut":"nim6"},{"char":"協","jyut":"hip3"},{"char":"周","jyut":"zau1"},{"char":"供","jyut":"gung1"},{"char":"若","jyut":"joek6"},{"char":"底","jyut":"dai2"},{"char":"依","jyut":"ji1"},{"char":"況","jyut":"fong3"},{"char":"店","jyut":"dim3"},{"char":"拉","jyut":"laai1"},{"char":"狀","jyut":"zong6"},{"char":"居","jyut":"geoi1"},{"char":"是","jyut":"si6"},{"char":"為","jyut":"wai4"},{"char":"要","jyut":"jiu3"},{"char":"後","jyut":"hau6"},{"char":"前","jyut":"cin4"},{"char":"看","jyut":"hon3"},{"char":"很","jyut":"han2"},{"char":"面","jyut":"min6"},{"char":"重","jyut":"cung5"},{"char":"政","jyut":"zing3"},{"char":"美","jyut":"mei5"},{"char":"相","jyut":"soeng1"},{"char":"度","jyut":"dou6"},{"char":"活","jyut":"wut6"},{"char":"品","jyut":"ban2"},{"char":"計","jyut":"gai3"},{"char":"指","jyut":"zi2"},{"char":"保","jyut":"bou2"},{"char":"則","jyut":"zak1"},{"char":"持","jyut":"ci4"},{"char":"信","jyut":"seon3"},{"char":"南","jyut":"naam4"},{"char":"院","jyut":"jyun2"},{"char":"卻","jyut":"koek3"},{"char":"孩","jyut":"haai4"},{"char":"風","jyut":"fung1"},{"char":"軍","jyut":"gwan1"},{"char":"神","jyut":"san4"},{"char":"界","jyut":"gaai3"},{"char":"約","jyut":"joek3"},{"char":"便","jyut":"bin6"},{"char":"客","jyut":"haak3"},{"char":"昨","jyut":"zok6"},{"char":"除","jyut":"ceoi4"},{"char":"科","jyut":"fo1"},{"char":"音","jyut":"jam1"},{"char":"首","jyut":"sau2"},{"char":"研","jyut":"jin4"},{"char":"查","jyut":"caa4"},{"char":"食","jyut":"sik6"},{"char":"思","jyut":"si1"},{"char":"段","jyut":"dyun6"},{"char":"型","jyut":"jing4"},{"char":"送","jyut":"sung3"},{"char":"故","jyut":"gu3"},{"char":"怎","jyut":"zam2"},{"char":"城","jyut":"sing4"},{"char":"係","jyut":"hai6"},{"char":"甚","jyut":"sam6"},{"char":"待","jyut":"doi6"},{"char":"香","jyut":"hoeng1"},{"char":"紅","jyut":"hung4"},{"char":"紀","jyut":"gei2"},{"char":"級","jyut":"kap1"},{"char":"修","jyut":"sau1"},{"char":"星","jyut":"sing1"},{"char":"這","jyut":"ze5"},{"char":"個","jyut":"go3"},{"char":"時","jyut":"si4"},{"char":"們","jyut":"mun4"},{"char":"能","jyut":"nang4"},{"char":"家","jyut":"gaa1"},{"char":"都","jyut":"dou1"},{"char":"起","jyut":"hei2"},{"char":"高","jyut":"gou1"},{"char":"部","jyut":"bou6"},{"char":"被","jyut":"bei6"},{"char":"員","jyut":"jyun4"},{"char":"特","jyut":"dak6"},{"char":"師","jyut":"si1"},{"char":"氣","jyut":"hei3"},{"char":"原","jyut":"jyun4"},{"char":"書","jyut":"syu1"},{"char":"通","jyut":"tung1"},{"char":"展","jyut":"zin2"},{"char":"真","jyut":"zan1"},{"char":"海","jyut":"hoi2"},{"char":"造","jyut":"zou6"},{"char":"務","jyut":"mou6"},{"char":"馬","jyut":"maa5"},{"char":"案","jyut":"on3"},{"char":"連","jyut":"lin4"},{"char":"流","jyut":"lau4"},{"char":"校","jyut":"haau6"},{"char":"候","jyut":"hau6"},{"char":"記","jyut":"gei3"},{"char":"容","jyut":"jung4"},{"char":"陸","jyut":"luk6"},{"char":"病","jyut":"beng6"},{"char":"格","jyut":"gaak3"},{"char":"消","jyut":"siu1"},{"char":"華","jyut":"waa4"},{"char":"條","jyut":"tiu4"},{"char":"料","jyut":"liu2"},{"char":"透","jyut":"tau3"},{"char":"笑","jyut":"siu3"},{"char":"站","jyut":"zaam6"},{"char":"拿","jyut":"naa4"},{"char":"根","jyut":"gan1"},{"char":"效","jyut":"haau6"},{"char":"留","jyut":"lau4"},{"char":"致","jyut":"zi3"},{"char":"害","jyut":"hoi6"},{"char":"配","jyut":"pui3"},{"char":"國","jyut":"gwok3"},{"char":"過","jyut":"gwo3"},{"char":"得","jyut":"dak1"},{"char":"現","jyut":"jin6"},{"char":"動","jyut":"dung6"},{"char":"著","jyut":"zoek6"},{"char":"將","jyut":"zoeng3"},{"char":"理","jyut":"lei5"},{"char":"進","jyut":"zeon3"},{"char":"情","jyut":"cing4"},{"char":"從","jyut":"cung4"},{"char":"問","jyut":"man6"},{"char":"常","jyut":"soeng4"},{"char":"教","jyut":"gaau3"},{"char":"做","jyut":"zou6"},{"char":"第","jyut":"dai6"},{"char":"區","jyut":"keoi1"},{"char":"接","jyut":"zip3"},{"char":"產","jyut":"caan2"},{"char":"處","jyut":"cyu3"},{"char":"設","jyut":"cit3"},{"char":"望","jyut":"mong6"},{"char":"帶","jyut":"daai3"},{"char":"強","jyut":"koeng4"},{"char":"眾","jyut":"zung3"},{"char":"許","jyut":"heoi2"},{"char":"清","jyut":"cing1"},{"char":"基","jyut":"gei1"},{"char":"商","jyut":"soeng1"},{"char":"視","jyut":"si6"},{"char":"參","jyut":"caam1"},{"char":"球","jyut":"kau4"},{"char":"推","jyut":"teoi1"},{"char":"術","jyut":"seot6"},{"char":"專","jyut":"zyun1"},{"char":"眼","jyut":"ngaan5"},{"char":"張","jyut":"zoeng1"},{"char":"隊","jyut":"deoi2"},{"char":"習","jyut":"zaap6"},{"char":"深","jyut":"sam1"},{"char":"規","jyut":"kwai1"},{"char":"組","jyut":"zou2"},{"char":"象","jyut":"zoeng6"},{"char":"排","jyut":"paai4"},{"char":"鄉","jyut":"hoeng1"},{"char":"晚","jyut":"maan5"},{"char":"率","jyut":"leot2"},{"char":"停","jyut":"ting4"},{"char":"終","jyut":"zung1"},{"char":"票","jyut":"piu3"},{"char":"就","jyut":"zau6"},{"char":"發","jyut":"faat3"},{"char":"開","jyut":"hoi1"},{"char":"然","jyut":"jin4"},{"char":"最","jyut":"zeoi3"},{"char":"道","jyut":"dou6"},{"char":"等","jyut":"dang2"},{"char":"間","jyut":"gaan3"},{"char":"無","jyut":"mou4"},{"char":"場","jyut":"coeng4"},{"char":"裡","jyut":"leoi5"},{"char":"提","jyut":"tai4"},{"char":"期","jyut":"kei4"},{"char":"結","jyut":"git3"},{"char":"給","jyut":"kap1"},{"char":"程","jyut":"cing4"},{"char":"量","jyut":"loeng6"},{"char":"統","jyut":"tung2"},{"char":"畫","jyut":"waa2"},{"char":"運","jyut":"wan6"},{"char":"報","jyut":"bou3"},{"char":"幾","jyut":"gei2"},{"char":"達","jyut":"daat6"},{"char":"創","jyut":"cong3"},{"char":"單","jyut":"daan1"},{"char":"費","jyut":"fai3"},{"char":"曾","jyut":"zang1"},{"char":"萬","jyut":"maan6"},{"char":"落","jyut":"lok6"},{"char":"集","jyut":"zaap6"},{"char":"遊","jyut":"jau4"},{"char":"備","jyut":"bei6"},{"char":"斯","jyut":"si1"},{"char":"須","jyut":"seoi1"},{"char":"喜","jyut":"hei2"},{"char":"越","jyut":"jyut6"},{"char":"極","jyut":"gik6"},{"char":"超","jyut":"ciu1"},{"char":"景","jyut":"ging2"},{"char":"項","jyut":"hong6"},{"char":"買","jyut":"maai5"},{"char":"策","jyut":"caak3"},{"char":"會","jyut":"wui2"},{"char":"與","jyut":"jyu5"},{"char":"經","jyut":"ging1"},{"char":"當","jyut":"dong1"},{"char":"新","jyut":"san1"},{"char":"想","jyut":"soeng2"},{"char":"業","jyut":"jip6"},{"char":"意","jyut":"ji3"},{"char":"電","jyut":"din6"},{"char":"感","jyut":"gam2"},{"char":"路","jyut":"lou6"},{"char":"像","jyut":"zoeng6"},{"char":"資","jyut":"zi1"},{"char":"解","jyut":"gaai2"},{"char":"話","jyut":"waa6"},{"char":"愛","jyut":"oi3"},{"char":"傳","jyut":"cyun4"},{"char":"該","jyut":"goi1"},{"char":"義","jyut":"ji6"},{"char":"跟","jyut":"gan1"},{"char":"照","jyut":"ziu3"},{"char":"較","jyut":"gaau3"},{"char":"園","jyut":"jyun4"},{"char":"節","jyut":"zit3"},{"char":"媽","jyut":"maa1"},{"char":"歲","jyut":"seoi3"},{"char":"農","jyut":"nung4"},{"char":"際","jyut":"zai3"},{"char":"預","jyut":"jyu6"},{"char":"嗎","jyut":"maa1"},{"char":"勢","jyut":"sai3"},{"char":"遠","jyut":"jyun5"},{"char":"準","jyut":"zeon2"},{"char":"裝","jyut":"zong1"},{"char":"試","jyut":"si3"},{"char":"僅","jyut":"gan2"},{"char":"傷","jyut":"soeng1"},{"char":"福","jyut":"fuk1"},{"char":"源","jyut":"jyun4"},{"char":"說","jyut":"syut3"},{"char":"對","jyut":"deoi3"},{"char":"麼","jyut":"mo1"},{"char":"實","jyut":"sat6"},{"char":"種","jyut":"zung2"},{"char":"認","jyut":"jing6"},{"char":"管","jyut":"gun2"},{"char":"演","jyut":"jin2"},{"char":"團","jyut":"tyun4"},{"char":"滿","jyut":"mun5"},{"char":"需","jyut":"seoi1"},{"char":"領","jyut":"leng5"},{"char":"輕","jyut":"hing1"},{"char":"境","jyut":"ging2"},{"char":"稱","jyut":"cing1"},{"char":"精","jyut":"zing1"},{"char":"態","jyut":"taai3"},{"char":"網","jyut":"mong5"},{"char":"語","jyut":"jyu5"},{"char":"算","jyut":"syun3"},{"char":"圖","jyut":"tou4"},{"char":"隨","jyut":"ceoi4"},{"char":"廣","jyut":"gwong2"},{"char":"養","jyut":"joeng5"},{"char":"製","jyut":"zai3"},{"char":"樣","jyut":"joeng6"},{"char":"選","jyut":"syun2"},{"char":"影","jyut":"jing2"},{"char":"數","jyut":"sou3"},{"char":"調","jyut":"diu6"},{"char":"論","jyut":"leon6"},{"char":"導","jyut":"dou6"},{"char":"樂","jyut":"lok6"},{"char":"請","jyut":"cing2"},{"char":"價","jyut":"gaa3"},{"char":"質","jyut":"zat1"},{"char":"線","jyut":"sin3"},{"char":"確","jyut":"kok3"},{"char":"寫","jyut":"se2"},{"char":"標","jyut":"biu1"},{"char":"熱","jyut":"jit6"},{"char":"德","jyut":"dak1"},{"char":"增","jyut":"zang1"},{"char":"談","jyut":"taam4"},{"char":"學","jyut":"hok6"},{"char":"還","jyut":"waan4"},{"char":"機","jyut":"gei1"},{"char":"頭","jyut":"tau4"},{"char":"親","jyut":"can1"},{"char":"辦","jyut":"baan6"},{"char":"戰","jyut":"zin3"},{"char":"舉","jyut":"geoi2"},{"char":"整","jyut":"zing2"},{"char":"縣","jyut":"jyun6"},{"char":"營","jyut":"jing4"},{"char":"獲","jyut":"wok6"},{"char":"歷","jyut":"lik6"},{"char":"興","jyut":"hing3"},{"char":"據","jyut":"geoi3"},{"char":"擔","jyut":"daam1"},{"char":"錢","jyut":"cin2"},{"char":"點","jyut":"dim2"},{"char":"應","jyut":"jing3"},{"char":"總","jyut":"zung2"},{"char":"聲","jyut":"seng1"},{"char":"環","jyut":"waan4"},{"char":"雖","jyut":"seoi1"},{"char":"聯","jyut":"lyun4"},{"char":"賽","jyut":"coi3"},{"char":"濟","jyut":"zai3"},{"char":"檢","jyut":"gim2"},{"char":"幫","jyut":"bong1"},{"char":"講","jyut":"gong2"},{"char":"題","jyut":"tai4"},{"char":"醫","jyut":"ji1"},{"char":"邊","jyut":"bin1"},{"char":"轉","jyut":"zyun3"},{"char":"離","jyut":"lei4"},{"char":"藝","jyut":"ngai6"},{"char":"斷","jyut":"tyun5"},{"char":"雙","jyut":"soeng1"},{"char":"職","jyut":"zik1"},{"char":"關","jyut":"gwaan1"},{"char":"難","jyut":"naan4"},{"char":"類","jyut":"leoi6"},{"char":"警","jyut":"ging2"},{"char":"識","jyut":"sik1"},{"char":"證","jyut":"zing3"},{"char":"議","jyut":"ji5"},{"char":"覺","jyut":"gok3"},{"char":"黨","jyut":"dong2"},{"char":"響","jyut":"hoeng2"},{"char":"護","jyut":"wu6"},{"char":"續","jyut":"zuk6"},{"char":"權","jyut":"kyun4"},{"char":"歡","jyut":"fun1"},{"char":"體","jyut":"tai2"},{"char":"聽","jyut":"teng1"},{"char":"讀","jyut":"duk6"},{"char":"變","jyut":"bin3"},{"char":"驗","jyut":"jim6"},{"char":"顯","jyut":"hin2"},{"char":"讓","jyut":"joeng6"},{"char":"觀","jyut":"gun1"},{"char":"灣","jyut":"waan1"}];
+const LESSON_SIZE=10;
+const TOTAL_LESSONS=Math.ceil(CHARACTER_BANK.length/LESSON_SIZE);
+function shuffleArray(values){const a=values.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function randomSample(pool,count){return shuffleArray(pool).slice(0,count);}
+let questionDeck=shuffleArray(CHARACTER_BANK);
+let deckIndex=0,tripStartIndex=0,tripQuestions=[];
+function startNewTrip(){
+ if(deckIndex+6>CHARACTER_BANK.length){questionDeck=shuffleArray(CHARACTER_BANK);deckIndex=0;}
+ tripStartIndex=deckIndex;
+ tripQuestions=questionDeck.slice(deckIndex,deckIndex+6);
+ deckIndex+=6;index=0;locked=false;
+ $('finish').classList.remove('show');$('playArea').style.display='block';render();
+}
+
+const progressKey='hkBus600Lesson';
+let lessonIndex=Math.min(TOTAL_LESSONS,Math.max(0,Number(localStorage.getItem(progressKey)||0)));
+let writeIndex=0,writer=null,writerGeneration=0,quizComplete=false,dataReady=false;
+const charDataCache=Object.create(null);
+function lessonCharacters(){return CHARACTER_BANK.slice(lessonIndex*LESSON_SIZE,Math.min((lessonIndex+1)*LESSON_SIZE,CHARACTER_BANK.length));}
+function loadCharacterData(char,onComplete){
+ if(charDataCache[char]){onComplete(charDataCache[char]);return;}
+ const url='https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/'+encodeURIComponent(char)+'.json';
+ fetch(url).then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json();}).then(data=>{charDataCache[char]=data;onComplete(data);}).catch(error=>{console.error('筆順資料載入失敗：',char,error);$('writeFeedback').textContent='筆順資料暫時未能載入，請檢查網絡後再試。';});
+}
+function updateWriterStatus(message){$('writeFeedback').textContent=message;}
+function setWriterControls(){const ready=!!writer&&dataReady;$('showStroke').disabled=!ready;$('startQuiz').disabled=!ready;$('resetQuiz').disabled=!ready;}
+function renderWrite(){
+ const list=lessonCharacters();
+ if(!list.length){showAllDone();return;}
+ const item=list[writeIndex];quizComplete=false;dataReady=false;writerGeneration++;const generation=writerGeneration;
+ $('writeCounter').textContent='第 '+(lessonIndex+1)+' 課・字 '+(writeIndex+1)+'/'+list.length;
+ $('writeOrder').textContent='第 '+(lessonIndex+1)+' 課・共 '+list.length+' 個字。睇筆順，再跟住寫。';
+ $('writeChar').textContent=item.char;$('writeSound').textContent=item.jyut;
+ $('writeFeedback').textContent='載入筆順中……';
+ $('nextWrite').textContent=writeIndex===list.length-1?'完成本課 🎉':'下一個字 ➜';
+ $('characterTarget').innerHTML='';writer=null;setWriterControls();
+ if(!window.HanziWriter){$('writeFeedback').textContent='筆順工具未能載入，請重新整理網頁。';return;}
+ try{
+  const created=HanziWriter.create('characterTarget',item.char,{width:320,height:320,padding:18,showCharacter:false,showOutline:true,outlineColor:'#c7d5ce',strokeColor:'#e65349',highlightColor:'#ffd166',drawingColor:'#e65349',drawingWidth:18,strokeAnimationSpeed:1.3,delayBetweenStrokes:240,showHintAfterMisses:1,charDataLoader:loadCharacterData,onLoadCharDataSuccess:()=>{if(generation===writerGeneration){dataReady=true;setWriterControls();updateWriterStatus('撳「示範筆順」睇一睇，再自己寫。');}},onLoadCharDataError:(ch,error)=>{if(generation===writerGeneration){dataReady=false;setWriterControls();updateWriterStatus('呢個字嘅筆順資料載入唔到，請檢查網絡。');}}});
+  writer=created;setWriterControls();
+ }catch(error){console.error(error);$('writeFeedback').textContent='筆順工具出咗少少問題，請重新整理網頁。';}
+}
+function startWriting(){
+ $('finish').classList.remove('show');$('writeDone').classList.remove('show');$('writing').classList.add('show');$('counter').textContent='寫字小站・600字';
+ if(lessonIndex>=TOTAL_LESSONS){showAllDone();return;}
+ writeIndex=0;renderWrite();
+}
+function startQuiz(){
+ if(!writer||!dataReady)return;quizComplete=false;updateWriterStatus('用手指跟住筆順，一畫一畫寫。');
+ writer.quiz({onCorrectStroke:()=>{if(!quizComplete)updateWriterStatus('好啱！繼續下一畫。');},onMistake:()=>updateWriterStatus('唔緊要！睇住提示再試。'),onComplete:()=>{quizComplete=true;updateWriterStatus('寫得好！完成呢個字啦！🎉');}});
+}
+function showLessonDone(){
+ $('writing').classList.remove('show');$('writeDone').classList.add('show');$('counter').textContent='第 '+(lessonIndex+1)+' 課完成！';
+ const list=lessonCharacters();$('writeDoneTitle').textContent='第 '+(lessonIndex+1)+' 課完成！';$('writeDoneMessage').textContent='你練習咗 '+list.length+' 個字，叻叻！';
+ $('writeList').innerHTML=list.map(w=>'<div class="write-chip">'+w.char+'<small>'+w.jyut+'</small></div>').join('');
+ $('nextLesson').textContent=lessonIndex===TOTAL_LESSONS-1?'完成600個字 🎉':'下一課 ➜';
+}
+function showAllDone(){
+ $('writing').classList.remove('show');$('writeDone').classList.add('show');$('counter').textContent='600個字完成！';
+ $('writeDoneTitle').textContent='太叻喇！600個字學完！';$('writeDoneMessage').textContent='你完成晒60課寫字練習，真係好叻！';
+ $('writeList').innerHTML=CHARACTER_BANK.slice(-LESSON_SIZE).map(w=>'<div class="write-chip">'+w.char+'<small>'+w.jyut+'</small></div>').join('');
+ $('nextLesson').textContent='由第一課再玩';
+}
+$('writeStartBtn').addEventListener('click',startWriting);
+$('showStroke').addEventListener('click',()=>{if(!writer||!dataReady)return;updateWriterStatus('睇住紅色筆畫，跟住筆順行一次。');writer.animateCharacter({onComplete:()=>{if(writer&&!quizComplete)updateWriterStatus('而家到你寫喇！');}});});
+$('startQuiz').addEventListener('click',startQuiz);
+$('resetQuiz').addEventListener('click',startQuiz);
+$('exitWriting').addEventListener('click',()=>{$('writing').classList.remove('show');$('finish').classList.add('show');$('counter').textContent='完成旅程！';});
+$('nextWrite').addEventListener('click',()=>{const list=lessonCharacters();if(writeIndex<list.length-1){writeIndex++;renderWrite();}else showLessonDone();});
+$('nextLesson').addEventListener('click',()=>{if(lessonIndex<TOTAL_LESSONS-1){lessonIndex++;localStorage.setItem(progressKey,String(lessonIndex));startWriting();}else{lessonIndex=TOTAL_LESSONS;localStorage.setItem(progressKey,String(TOTAL_LESSONS));showAllDone();}});
+$('repeatWriting').addEventListener('click',()=>{if(lessonIndex>=TOTAL_LESSONS){lessonIndex=0;localStorage.setItem(progressKey,'0');}startWriting();});
+$('backToGame').addEventListener('click',()=>{$('writeDone').classList.remove('show');$('finish').classList.add('show');$('counter').textContent='完成旅程！';});
+window.addEventListener('resize',()=>{if(!$('finish').classList.contains('show')){const stops=[...document.querySelectorAll('.stop')],road=document.querySelector('.road'),r=road.getBoundingClientRect(),a=stops[0].getBoundingClientRect(),z=stops[5].getBoundingClientRect();$('bus').style.left=Math.max(0,a.left-r.left+(z.left-a.left)*(index/5)+a.width/2-2)+'px';}});
+startNewTrip();
 </script>
 </body></html>
